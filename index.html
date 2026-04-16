@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NeuralPath — Master AI with expert-led courses on ML, LLMs, and prompt engineering.">
+  <title>NeuralPath — AI Education Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Tokens ─────────────────────────────────────────────────────── */
+    :root {
+      --bg-base:       #0a0a0f;
+      --bg-surface:    #111118;
+      --bg-elevated:   #1a1a24;
+      --border:        rgba(255,255,255,0.07);
+      --border-hover:  rgba(99,102,241,0.25);
+      --accent:        #6366f1;
+      --accent-light:  #818cf8;
+      --accent-glow:   rgba(99,102,241,0.15);
+      --text-primary:  #f8f8ff;
+      --text-secondary:#9898b0;
+      --text-muted:    #555568;
+      --font:          'Inter', system-ui, -apple-system, sans-serif;
+      --ease:          cubic-bezier(0.16, 1, 0.3, 1);
+      --dur:           200ms;
+      --radius-sm:     6px;
+      --radius-md:     12px;
+      --radius-lg:     20px;
+      --max-w:         1200px;
+    }
+
+    /* ─── Reset ──────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font);
+      font-size: 1rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ─── Layout helpers ─────────────────────────────────────────────── */
+    .container {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: 1.5rem;
+    }
+    .section { padding-block: 7rem; }
+
+    /* ─── Typography helpers ─────────────────────────────────────────── */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 16px; height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .section-heading {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+    .section-sub {
+      font-size: 1.0625rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.75;
+    }
+    .section-header { margin-bottom: 3.5rem; }
+    .gradient-text {
+      background: linear-gradient(135deg, #f8f8ff 30%, var(--accent-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .accent-text {
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─── Buttons ────────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--dur) var(--ease);
+      white-space: nowrap;
+      font-family: var(--font);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-light);
+      box-shadow: 0 0 24px var(--accent-glow);
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-elevated);
+    }
+    .btn-lg { padding: 0.8rem 1.875rem; font-size: 0.9375rem; }
+    .btn svg { width: 16px; height: 16px; }
+
+    /* ─── Reveal animations ──────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-group > * {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+    }
+    .reveal-group.visible > *:nth-child(1) { transition-delay: 0ms; }
+    .reveal-group.visible > *:nth-child(2) { transition-delay: 80ms; }
+    .reveal-group.visible > *:nth-child(3) { transition-delay: 160ms; }
+    .reveal-group.visible > *:nth-child(4) { transition-delay: 240ms; }
+    .reveal-group.visible > * { opacity: 1; transform: translateY(0); }
+
+    /* ════════════════════════════════════════════════════════════════════
+       NAV
+    ════════════════════════════════════════════════════════════════════ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: background var(--dur) var(--ease),
+                  border-color var(--dur) var(--ease),
+                  backdrop-filter var(--dur) var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled {
+      background: rgba(10,10,15,0.8);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border-bottom-color: var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 2rem;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-weight: 800;
+      font-size: 1.0625rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .nav-logo-mark {
+      width: 30px; height: 30px;
+      background: var(--accent);
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #fff;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--dur);
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--text-primary); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-primary);
+      padding: 4px;
+    }
+
+    /* Mobile nav overlay */
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      inset: 64px 0 0 0;
+      background: var(--bg-base);
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      flex-direction: column;
+      gap: 1.5rem;
+      z-index: 99;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding-block: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-mobile a:hover { color: var(--text-primary); }
+    .nav-mobile .btn { margin-top: 0.5rem; width: fit-content; }
+
+    /* ════════════════════════════════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════════════════════════════════ */
+    .hero {
+      padding-block: 5rem 6rem;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 0L0 0 0 60' fill='none' stroke='%23ffffff06' stroke-width='1'/%3E%3C/svg%3E");
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -100px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      min-height: 72vh;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.875rem 0.25rem 0.5rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hover);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+    .hero-badge span { color: var(--accent-light); font-weight: 600; }
+    .hero-heading {
+      font-size: clamp(3rem, 5.5vw, 4.75rem);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 1.0;
+      margin-bottom: 1.5rem;
+    }
+    .hero-sub {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 460px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .hero-social-proof {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+    }
+    .avatar-stack {
+      display: flex;
+    }
+    .avatar-stack .avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--bg-base);
+      display: grid;
+      place-items: center;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .avatar-stack .avatar:not(:first-child) { margin-left: -8px; }
+    .social-proof-text {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+    .social-proof-text strong { color: var(--text-secondary); }
+
+    /* Hero visual */
+    .hero-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: -40px;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(99,102,241,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .neural-svg {
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+      position: relative;
+      z-index: 1;
+    }
+    @keyframes pulse-node {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.12); opacity: 0.8; }
+    }
+    .pulse { animation: pulse-node 2.5s ease-in-out infinite; transform-origin: center; }
+    @keyframes float-card {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .hero-visual-wrap { animation: float-card 5s ease-in-out infinite; }
+
+    /* ════════════════════════════════════════════════════════════════════
+       LOGOS
+    ════════════════════════════════════════════════════════════════════ */
+    .logos { padding-block: 4rem; }
+    .logos-label {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .logos-track {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      padding-block: 1.5rem;
+      border-block: 1px solid var(--border);
+    }
+    .logo-item {
+      font-size: 0.875rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-muted);
+      transition: color var(--dur);
+      cursor: default;
+      flex: 1;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .logo-item:hover { color: var(--text-secondary); }
+
+    /* ════════════════════════════════════════════════════════════════════
+       COURSES
+    ════════════════════════════════════════════════════════════════════ */
+    .courses { background: var(--bg-surface); }
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+    .course-card {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color var(--dur) var(--ease),
+                  box-shadow var(--dur) var(--ease),
+                  transform var(--dur) var(--ease);
+      display: flex;
+      flex-direction: column;
+    }
+    .course-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 0 36px var(--accent-glow);
+      transform: translateY(-5px);
+    }
+    .card-image img {
+      width: 100%; height: 190px;
+      object-fit: cover;
+    }
+    .card-body {
+      padding: 1.25rem 1.375rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-tags {
+      display: flex;
+      gap: 0.375rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.875rem;
+    }
+    .tag {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      background: var(--accent-glow);
+      color: var(--accent-light);
+      border-radius: 4px;
+      border: 1px solid var(--border-hover);
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      margin-bottom: 0.625rem;
+    }
+    .card-desc {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 1.25rem;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .level-badge {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .level-beginner   { background: rgba(16,185,129,0.12); color: #34d399; border: 1px solid rgba(52,211,153,0.2); }
+    .level-inter      { background: rgba(245,158,11,0.12); color: #fbbf24; border: 1px solid rgba(251,191,36,0.2); }
+    .level-advanced   { background: rgba(239,68,68,0.12);  color: #f87171; border: 1px solid rgba(248,113,113,0.2); }
+    .level-all        { background: var(--accent-glow);    color: var(--accent-light); border: 1px solid var(--border-hover); }
+    .card-duration {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    /* ════════════════════════════════════════════════════════════════════
+       FEATURES
+    ════════════════════════════════════════════════════════════════════ */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .feature-block {
+      padding: 2rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      position: relative;
+      overflow: hidden;
+      transition: border-color var(--dur) var(--ease);
+    }
+    .feature-block::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity var(--dur) var(--ease);
+    }
+    .feature-block:hover { border-color: var(--border-hover); }
+    .feature-block:hover::before { opacity: 1; }
+    .feature-icon {
+      width: 48px; height: 48px;
+      background: var(--accent-glow);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.5rem;
+      color: var(--accent-light);
+    }
+    .feature-title {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.625rem;
+    }
+    .feature-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ════════════════════════════════════════════════════════════════════
+       STATS
+    ════════════════════════════════════════════════════════════════════ */
+    .stats { background: var(--bg-surface); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .stat-item {
+      background: var(--bg-base);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .stat-number {
+      font-size: clamp(2.25rem, 4vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, var(--text-primary), var(--accent-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-top: 0.5rem;
+    }
+
+    /* ════════════════════════════════════════════════════════════════════
+       TESTIMONIALS
+    ════════════════════════════════════════════════════════════════════ */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .testimonial-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      position: relative;
+      transition: border-color var(--dur) var(--ease),
+                  box-shadow var(--dur) var(--ease);
+    }
+    .testimonial-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+    .quote-mark {
+      font-size: 5.5rem;
+      line-height: 1;
+      color: var(--accent);
+      opacity: 0.25;
+      font-family: Georgia, serif;
+      position: absolute;
+      top: 0.75rem; left: 1.25rem;
+      user-select: none;
+    }
+    .quote-text {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-top: 2.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .quote-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .author-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+    .author-role {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .stars {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 0.875rem;
+    }
+    .star { color: #fbbf24; font-size: 0.75rem; }
+
+    /* ════════════════════════════════════════════════════════════════════
+       CTA BANNER
+    ════════════════════════════════════════════════════════════════════ */
+    .cta-banner { background: var(--bg-surface); }
+    .cta-inner {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-lg);
+      padding: 6rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-inner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 55% at 50% 105%, rgba(99,102,241,0.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-inner::after {
+      content: '';
+      position: absolute;
+      top: -1px; left: 50%; transform: translateX(-50%);
+      width: 40%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+    .cta-inner > * { position: relative; z-index: 1; }
+    .cta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.25rem 0.75rem;
+      background: var(--accent-glow);
+      border: 1px solid var(--border-hover);
+      border-radius: 999px;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .cta-heading {
+      font-size: clamp(2.25rem, 5vw, 4rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 1.25rem;
+    }
+    .cta-sub {
+      font-size: 1.0625rem;
+      color: var(--text-secondary);
+      max-width: 480px;
+      margin-inline: auto;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .cta-note {
+      margin-top: 1.25rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ════════════════════════════════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════════════════════════════════ */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-block: 4rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+    .footer-tagline {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 0.875rem;
+      max-width: 240px;
+      line-height: 1.65;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .social-link {
+      width: 34px; height: 34px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      transition: color var(--dur), border-color var(--dur);
+    }
+    .social-link:hover { color: var(--text-primary); border-color: var(--border-hover); }
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .footer-col-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-col a {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      transition: color var(--dur);
+    }
+    .footer-col a:hover { color: var(--text-primary); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ─── Responsive ─────────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .section { padding-block: 5rem; }
+      .hero-inner { grid-template-columns: 1fr; min-height: unset; }
+      .hero-visual { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-links { grid-template-columns: repeat(2, 1fr); }
+      .courses-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .nav-actions .btn:first-child { display: none; }
+      .cta-inner { padding: 4rem 2rem; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .footer-links { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .logos-track { justify-content: center; gap: 1.5rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAV ═══════════════════════════════════════════════════════════ -->
+  <header class="nav" id="nav">
+    <div class="container">
+      <nav class="nav-inner">
+        <a href="#" class="nav-logo">
+          <div class="nav-logo-mark">N</div>
+          NeuralPath
+        </a>
+        <ul class="nav-links">
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#">Pricing</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="#" class="btn btn-ghost">Sign in</a>
+          <a href="#" class="btn btn-primary">Get started</a>
+          <button class="nav-toggle" aria-expanded="false" aria-label="Toggle menu">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="19" y2="6"/>
+              <line x1="3" y1="11" x2="19" y2="11"/>
+              <line x1="3" y1="16" x2="19" y2="16"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+    <nav class="nav-mobile">
+      <a href="#courses">Courses</a>
+      <a href="#features">Features</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#">Pricing</a>
+      <a href="#" class="btn btn-primary">Get started →</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ═══ HERO ══════════════════════════════════════════════════════════ -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <div class="hero-badge-dot"></div>
+              <span>New</span> &mdash; GPT-4o &amp; Claude 3.5 curriculum live
+            </div>
+            <h1 class="hero-heading">
+              Master<br>
+              <span class="accent-text">AI.</span><br>
+              Build the<br>Future.
+            </h1>
+            <p class="hero-sub">
+              Expert-led courses on machine learning, large language models, and prompt engineering. Learn by building real projects, not just reading slides.
+            </p>
+            <div class="hero-actions">
+              <a href="#courses" class="btn btn-primary btn-lg">
+                Explore courses
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </a>
+              <a href="#" class="btn btn-ghost btn-lg">Watch demo</a>
+            </div>
+            <div class="hero-social-proof">
+              <div class="avatar-stack">
+                <div class="avatar" style="background:hsl(220,70%,55%)">JL</div>
+                <div class="avatar" style="background:hsl(280,65%,50%)">MR</div>
+                <div class="avatar" style="background:hsl(160,65%,40%)">SK</div>
+                <div class="avatar" style="background:hsl(340,65%,50%)">PT</div>
+              </div>
+              <p class="social-proof-text">Trusted by <strong>12,000+</strong> engineers &amp; researchers</p>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-visual-wrap">
+              <svg class="neural-svg" viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background card -->
+                <rect x="0" y="0" width="420" height="300" rx="16" fill="#111118" stroke="rgba(99,102,241,0.2)" stroke-width="1"/>
+
+                <!-- Grid lines subtle -->
+                <line x1="0" y1="100" x2="420" y2="100" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                <line x1="0" y1="200" x2="420" y2="200" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                <line x1="140" y1="0" x2="140" y2="300" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+                <line x1="280" y1="0" x2="280" y2="300" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+
+                <!-- Connection lines: input → hidden -->
+                <line x1="70" y1="70"  x2="210" y2="75"  stroke="rgba(99,102,241,0.25)" stroke-width="1.25"/>
+                <line x1="70" y1="70"  x2="210" y2="130" stroke="rgba(99,102,241,0.15)" stroke-width="1.25"/>
+                <line x1="70" y1="70"  x2="210" y2="185" stroke="rgba(99,102,241,0.10)" stroke-width="1.25"/>
+                <line x1="70" y1="150" x2="210" y2="75"  stroke="rgba(99,102,241,0.15)" stroke-width="1.25"/>
+                <line x1="70" y1="150" x2="210" y2="130" stroke="rgba(99,102,241,0.25)" stroke-width="1.25"/>
+                <line x1="70" y1="150" x2="210" y2="185" stroke="rgba(99,102,241,0.20)" stroke-width="1.25"/>
+                <line x1="70" y1="150" x2="210" y2="240" stroke="rgba(99,102,241,0.10)" stroke-width="1.25"/>
+                <line x1="70" y1="230" x2="210" y2="130" stroke="rgba(99,102,241,0.10)" stroke-width="1.25"/>
+                <line x1="70" y1="230" x2="210" y2="185" stroke="rgba(99,102,241,0.20)" stroke-width="1.25"/>
+                <line x1="70" y1="230" x2="210" y2="240" stroke="rgba(99,102,241,0.25)" stroke-width="1.25"/>
+
+                <!-- Connection lines: hidden → output -->
+                <line x1="210" y1="75"  x2="355" y2="150" stroke="rgba(99,102,241,0.25)" stroke-width="1.25"/>
+                <line x1="210" y1="130" x2="355" y2="150" stroke="rgba(99,102,241,0.30)" stroke-width="1.25"/>
+                <line x1="210" y1="185" x2="355" y2="150" stroke="rgba(99,102,241,0.30)" stroke-width="1.25"/>
+                <line x1="210" y1="240" x2="355" y2="150" stroke="rgba(99,102,241,0.20)" stroke-width="1.25"/>
+
+                <!-- Input layer nodes -->
+                <circle cx="70" cy="70"  r="18" fill="rgba(99,102,241,0.1)" stroke="#6366f1" stroke-width="1.5"/>
+                <circle cx="70" cy="150" r="18" fill="rgba(99,102,241,0.1)" stroke="#6366f1" stroke-width="1.5"/>
+                <circle cx="70" cy="230" r="18" fill="rgba(99,102,241,0.1)" stroke="#6366f1" stroke-width="1.5"/>
+
+                <!-- Input node labels -->
+                <text x="70" y="74"  text-anchor="middle" fill="#818cf8" font-size="9" font-family="Inter,sans-serif" font-weight="600">x₁</text>
+                <text x="70" y="154" text-anchor="middle" fill="#818cf8" font-size="9" font-family="Inter,sans-serif" font-weight="600">x₂</text>
+                <text x="70" y="234" text-anchor="middle" fill="#818cf8" font-size="9" font-family="Inter,sans-serif" font-weight="600">x₃</text>
+
+                <!-- Hidden layer nodes -->
+                <circle cx="210" cy="75"  r="18" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="1.5"/>
+                <circle cx="210" cy="130" r="20" fill="rgba(99,102,241,0.18)" stroke="#6366f1" stroke-width="2" class="pulse"/>
+                <circle cx="210" cy="185" r="18" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="1.5"/>
+                <circle cx="210" cy="240" r="18" fill="rgba(99,102,241,0.12)" stroke="#818cf8" stroke-width="1.5"/>
+
+                <!-- Output node -->
+                <circle cx="355" cy="150" r="24" fill="rgba(99,102,241,0.2)" stroke="#6366f1" stroke-width="2"/>
+                <circle cx="355" cy="150" r="14" fill="rgba(99,102,241,0.35)" stroke="#818cf8" stroke-width="1"/>
+
+                <!-- Output label -->
+                <text x="355" y="155" text-anchor="middle" fill="#f8f8ff" font-size="9" font-family="Inter,sans-serif" font-weight="700">ŷ</text>
+
+                <!-- Floating label chips -->
+                <rect x="12" y="12" width="68" height="20" rx="4" fill="rgba(99,102,241,0.1)" stroke="rgba(99,102,241,0.25)" stroke-width="1"/>
+                <text x="46" y="25.5" text-anchor="middle" fill="#818cf8" font-size="8.5" font-family="Inter,sans-serif" font-weight="600">Input Layer</text>
+
+                <rect x="162" y="12" width="96" height="20" rx="4" fill="rgba(99,102,241,0.1)" stroke="rgba(99,102,241,0.25)" stroke-width="1"/>
+                <text x="210" y="25.5" text-anchor="middle" fill="#818cf8" font-size="8.5" font-family="Inter,sans-serif" font-weight="600">Hidden Layer</text>
+
+                <rect x="313" y="12" width="95" height="20" rx="4" fill="rgba(99,102,241,0.1)" stroke="rgba(99,102,241,0.25)" stroke-width="1"/>
+                <text x="360" y="25.5" text-anchor="middle" fill="#818cf8" font-size="8.5" font-family="Inter,sans-serif" font-weight="600">Output Layer</text>
+
+                <!-- Bottom label -->
+                <text x="210" y="285" text-anchor="middle" fill="rgba(255,255,255,0.2)" font-size="9" font-family="Inter,sans-serif" letter-spacing="2">NEURAL NETWORK VISUALIZER</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ LOGOS ═════════════════════════════════════════════════════════ -->
+    <section class="logos">
+      <div class="container">
+        <p class="logos-label">Trusted by engineers from</p>
+        <div class="logos-track reveal-group">
+          <div class="logo-item">Google</div>
+          <div class="logo-item">OpenAI</div>
+          <div class="logo-item">Meta AI</div>
+          <div class="logo-item">Amazon</div>
+          <div class="logo-item">Microsoft</div>
+          <div class="logo-item">DeepMind</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ COURSES ═══════════════════════════════════════════════════════ -->
+    <section class="courses section" id="courses">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-label">Curriculum</div>
+          <h2 class="section-heading">Learn from the ground up<br>to cutting-edge.</h2>
+          <p class="section-sub">Structured tracks from absolute beginner to advanced practitioner. Every course ships with hands-on labs and real-world projects.</p>
+        </div>
+        <div class="courses-grid reveal-group">
+
+          <!-- Card 1 -->
+          <article class="course-card">
+            <div class="card-image">
+              <img src="https://placehold.co/400x190/111118/6366f1?text=ML+Foundations" width="400" height="190" alt="ML Foundations course cover">
+            </div>
+            <div class="card-body">
+              <div class="card-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Statistics</span>
+                <span class="tag">NumPy</span>
+              </div>
+              <h3 class="card-title">Foundations of Machine Learning</h3>
+              <p class="card-desc">Master the core algorithms that power modern AI — from linear regression to ensemble methods — with hands-on Python implementations.</p>
+              <div class="card-footer">
+                <span class="level-badge level-beginner">Beginner</span>
+                <span class="card-duration">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>
+                  24 hrs
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="course-card">
+            <div class="card-image">
+              <img src="https://placehold.co/400x190/111118/818cf8?text=Large+Language+Models" width="400" height="190" alt="LLMs course cover">
+            </div>
+            <div class="card-body">
+              <div class="card-tags">
+                <span class="tag">Transformers</span>
+                <span class="tag">PyTorch</span>
+                <span class="tag">RAG</span>
+              </div>
+              <h3 class="card-title">Large Language Models: Theory to Practice</h3>
+              <p class="card-desc">From attention mechanisms to fine-tuning and deployment. Build your own RAG pipeline and ship an LLM-powered app by the end.</p>
+              <div class="card-footer">
+                <span class="level-badge level-inter">Intermediate</span>
+                <span class="card-duration">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>
+                  36 hrs
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="course-card">
+            <div class="card-image">
+              <img src="https://placehold.co/400x190/111118/a78bfa?text=Prompt+Engineering" width="400" height="190" alt="Prompt Engineering course cover">
+            </div>
+            <div class="card-body">
+              <div class="card-tags">
+                <span class="tag">GPT-4o</span>
+                <span class="tag">Claude</span>
+                <span class="tag">Gemini</span>
+              </div>
+              <h3 class="card-title">Prompt Engineering Mastery</h3>
+              <p class="card-desc">Learn systematic prompting techniques, chain-of-thought reasoning, and model-specific optimisations that actually move the needle in production.</p>
+              <div class="card-footer">
+                <span class="level-badge level-all">All levels</span>
+                <span class="card-duration">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>
+                  18 hrs
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="course-card">
+            <div class="card-image">
+              <img src="https://placehold.co/400x190/111118/c4b5fd?text=Building+AI+Agents" width="400" height="190" alt="AI Agents course cover">
+            </div>
+            <div class="card-body">
+              <div class="card-tags">
+                <span class="tag">Agents</span>
+                <span class="tag">Tool Use</span>
+                <span class="tag">APIs</span>
+              </div>
+              <h3 class="card-title">Building AI Agents</h3>
+              <p class="card-desc">Design, build, and deploy autonomous agents that plan, use tools, and self-correct. Covers multi-agent orchestration and evaluation frameworks.</p>
+              <div class="card-footer">
+                <span class="level-badge level-advanced">Advanced</span>
+                <span class="card-duration">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>
+                  28 hrs
+                </span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FEATURES ══════════════════════════════════════════════════════ -->
+    <section class="features section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-label">Why NeuralPath</div>
+          <h2 class="section-heading">Built for people who<br>ship things.</h2>
+          <p class="section-sub">Not a passive video library. A structured system for turning knowledge into working software.</p>
+        </div>
+        <div class="features-grid reveal-group">
+
+          <div class="feature-block">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/>
+                <path d="M12 8v4l3 3"/>
+                <circle cx="12" cy="12" r="3" fill="currentColor" opacity="0.3"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Learn by Building</h3>
+            <p class="feature-desc">Every concept is backed by hands-on projects, interactive notebooks, and real deployment exercises. Theory earns its place here.</p>
+          </div>
+
+          <div class="feature-block">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Always Current</h3>
+            <p class="feature-desc">Curriculum reviewed monthly as the field evolves. When a new model ships, the relevant modules update within the week. No stale content.</p>
+          </div>
+
+          <div class="feature-block">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+                <circle cx="19" cy="7" r="2"/>
+                <path d="M23 21v-2a3 3 0 0 0-3-3h-1"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Expert Instructors</h3>
+            <p class="feature-desc">Learn from practitioners currently working at leading AI labs. Real-world context in every lesson — not slides recycled from a PhD thesis.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ STATS ══════════════════════════════════════════════════════════ -->
+    <section class="stats section">
+      <div class="container">
+        <div class="stats-grid reveal-group">
+          <div class="stat-item">
+            <span class="stat-number" data-target="12000" data-suffix="+">0</span>
+            <p class="stat-label">Active Learners</p>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="48" data-suffix="">0</span>
+            <p class="stat-label">Expert-Led Courses</p>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="94" data-suffix="%">0</span>
+            <p class="stat-label">Completion Rate</p>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="4.9" data-suffix="/5">0</span>
+            <p class="stat-label">Average Rating</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TESTIMONIALS ══════════════════════════════════════════════════ -->
+    <section class="testimonials section" id="testimonials">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-label">Testimonials</div>
+          <h2 class="section-heading">Don't take our word for it.</h2>
+          <p class="section-sub">From bootcamp grads to staff engineers at FAANG — here's what people actually say after completing courses.</p>
+        </div>
+        <div class="testimonials-grid reveal-group">
+
+          <blockquote class="testimonial-card">
+            <div class="quote-mark">"</div>
+            <div class="stars">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <p class="quote-text">The LLM course completely changed how I think about AI systems. Went from zero to deploying my own RAG pipeline in production in under six weeks. Worth every hour.</p>
+            <footer class="quote-author">
+              <div class="author-avatar" style="background:hsl(220,70%,55%)">SK</div>
+              <div>
+                <div class="author-name">Sarah K.</div>
+                <div class="author-role">ML Engineer · Anthropic</div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card">
+            <div class="quote-mark">"</div>
+            <div class="stars">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <p class="quote-text">Prompt Engineering Mastery is the most practical AI course I've found. The instructor examples are directly applicable at work. I use these techniques daily now.</p>
+            <footer class="quote-author">
+              <div class="author-avatar" style="background:hsl(160,60%,38%)">MT</div>
+              <div>
+                <div class="author-name">Marcus T.</div>
+                <div class="author-role">Senior Developer · Shopify</div>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card">
+            <div class="quote-mark">"</div>
+            <div class="stars">
+              <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            </div>
+            <p class="quote-text">I've tried multiple AI learning platforms. NeuralPath is the only one keeping curriculum current with actual research. Finally, a course that covers what I care about.</p>
+            <footer class="quote-author">
+              <div class="author-avatar" style="background:hsl(340,60%,50%)">PM</div>
+              <div>
+                <div class="author-name">Priya M.</div>
+                <div class="author-role">AI Researcher · DeepMind</div>
+              </div>
+            </footer>
+          </blockquote>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA BANNER ════════════════════════════════════════════════════ -->
+    <section class="cta-banner section">
+      <div class="container">
+        <div class="cta-inner reveal">
+          <div class="cta-badge">Free 7-day trial</div>
+          <h2 class="cta-heading">Start learning AI<br><span class="accent-text">today.</span></h2>
+          <p class="cta-sub">Join thousands of engineers already building the future. No credit card required to start.</p>
+          <div class="cta-actions">
+            <a href="#" class="btn btn-primary btn-lg">
+              Create free account
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            <a href="#courses" class="btn btn-ghost btn-lg">Browse courses</a>
+          </div>
+          <p class="cta-note">No credit card &nbsp;·&nbsp; Cancel anytime &nbsp;·&nbsp; Full access from day one</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══ FOOTER ════════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <div class="nav-logo-mark">N</div>
+            NeuralPath
+          </a>
+          <p class="footer-tagline">The fastest way for engineers to go deep on AI — without the fluff.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-link" aria-label="Twitter/X">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.73-8.835L1.254 2.25H8.08l4.26 5.632 5.905-5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="GitHub">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <p class="footer-col-title">Platform</p>
+            <ul>
+              <li><a href="#courses">Courses</a></li>
+              <li><a href="#">Curriculum</a></li>
+              <li><a href="#">Pricing</a></li>
+              <li><a href="#">Certificates</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col-title">Company</p>
+            <ul>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col-title">Legal</p>
+            <ul>
+              <li><a href="#">Privacy</a></li>
+              <li><a href="#">Terms</a></li>
+              <li><a href="#">Cookies</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 NeuralPath, Inc. All rights reserved.</p>
+        <p>Empowering the next generation of AI engineers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      /* ── Scroll reveal ── */
+      function initReveal() {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.reveal, .reveal-group').forEach(el => io.observe(el));
+      }
+
+      /* ── Nav scroll state ── */
+      function initNav() {
+        const nav = document.querySelector('.nav');
+        const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+
+      /* ── Counter animation ── */
+      function animateCounter(el) {
+        const target = parseFloat(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        const isInt  = Number.isInteger(target);
+        const dur    = 1600;
+        const start  = performance.now();
+        const tick   = (now) => {
+          const p    = Math.min((now - start) / dur, 1);
+          const ease = 1 - Math.pow(1 - p, 3);
+          const val  = target * ease;
+          el.textContent = (isInt ? Math.floor(val).toLocaleString() : val.toFixed(1)) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+
+      function initCounters() {
+        const grid = document.querySelector('.stats-grid');
+        if (!grid) return;
+        const io = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) {
+            document.querySelectorAll('.stat-number').forEach(animateCounter);
+            io.disconnect();
+          }
+        }, { threshold: 0.4 });
+        io.observe(grid);
+      }
+
+      /* ── Mobile nav toggle ── */
+      function initMobileNav() {
+        const toggle = document.querySelector('.nav-toggle');
+        const menu   = document.querySelector('.nav-mobile');
+        if (!toggle || !menu) return;
+        toggle.addEventListener('click', () => {
+          const open = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!open));
+          menu.classList.toggle('open', !open);
+        });
+        // Close on link click
+        menu.querySelectorAll('a').forEach(a => {
+          a.addEventListener('click', () => {
+            toggle.setAttribute('aria-expanded', 'false');
+            menu.classList.remove('open');
+          });
+        });
+      }
+
+      /* ── Scroll spy ── */
+      function initScrollSpy() {
+        const sections  = document.querySelectorAll('section[id]');
+        const navLinks  = document.querySelectorAll('.nav-links a[href^="#"]');
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              navLinks.forEach(a => a.classList.remove('active'));
+              const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+              if (active) active.classList.add('active');
+            }
+          });
+        }, { threshold: 0.4 });
+        sections.forEach(s => io.observe(s));
+      }
+
+      initReveal();
+      initNav();
+      initCounters();
+      initMobileNav();
+      initScrollSpy();
+    });
+  </script>
+</body>
+</html>
